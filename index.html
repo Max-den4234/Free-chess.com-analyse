@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Chess Analysis</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chess.js@1.4.0/dist/cjs.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">♞</span><span>Free Chess Analysis</span></div>
+      <a class="github-link" href="https://github.com/Max-den4234/Free-chess.com-analyse" target="_blank" rel="noreferrer">GitHub</a>
+    </header>
+
+    <section class="controls">
+      <div class="field">
+        <label for="username">Chess.com Benutzername</label>
+        <div class="input-row">
+          <input id="username" type="text" placeholder="z. B. Hikaru" autocomplete="off" />
+          <button id="loadButton" type="button">Partien laden</button>
+        </div>
+      </div>
+      <div class="field select-field">
+        <label for="monthCount">Monate</label>
+        <select id="monthCount">
+          <option value="1">Letzter Monat</option>
+          <option value="3" selected>Letzte 3 Monate</option>
+          <option value="6">Letzte 6 Monate</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="status" class="status" role="status" aria-live="polite">Gib einen Chess.com-Benutzernamen ein.</section>
+
+    <div class="workspace">
+      <aside class="game-panel">
+        <h2>Partien</h2>
+        <div id="gameList" class="game-list">
+          <p class="empty">Noch keine Partien geladen</p>
+        </div>
+      </aside>
+
+      <section class="analysis-panel">
+        <div class="board-column">
+          <div id="gameHeader" class="game-header">
+            <span>Weiß – Schwarz</span>
+            <span>—</span>
+          </div>
+          <div id="board" class="board" aria-label="Schachbrett"></div>
+          <div class="board-controls">
+            <button id="firstMove" title="Zur Anfangsstellung">⏮</button>
+            <button id="prevMove" title="Vorheriger Zug">◀</button>
+            <span id="moveCounter">0 / 0</span>
+            <button id="nextMove" title="Nächster Zug">▶</button>
+            <button id="lastMove" title="Zum Endstand">⏭</button>
+          </div>
+        </div>
+
+        <div class="evaluation-column">
+          <div class="eval-card">
+            <div class="eval-label">Bewertung</div>
+            <div id="evaluation" class="evaluation">—</div>
+            <div id="evalDetail" class="eval-detail">Wähle eine Partie aus</div>
+          </div>
+          <div class="move-card">
+            <div class="section-title">Züge</div>
+            <div id="moveList" class="move-list"><span class="empty">Keine Züge</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer>Unabhängige Analyse mit Stockfish · Nutzt öffentliche Chess.com-API-Daten</footer>
+  </main>
+</body>
+</html>
